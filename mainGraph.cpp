@@ -1,0 +1,37 @@
+#include "graph.h"
+
+int main()
+{
+    Graph g(10);
+
+    g.addVertex('A'); g.addVertex('B'); g.addVertex('C');
+    g.addVertex('D'); g.addVertex('E'); g.addVertex('F');
+    g.addVertex('G'); g.addVertex('H'); g.addVertex('I'); g.addVertex('J');
+
+    g.addEdge('A','B',1); g.addEdge('A','C',2);
+    g.addEdge('B','D',3); g.addEdge('C','E',4);
+    g.addEdge('C','D',5); g.addEdge('E','D',6);
+    g.addEdge('A','H',7); g.addEdge('B','G',8);
+    g.addEdge('F','I',9); g.addEdge('F','J',10);
+    g.addEdge('I','J',11); g.addEdge('C','F',12);
+    g.addEdge('D','F',13); g.addEdge('C','H',14);
+
+    g.displayList();
+    g.displayMatrix();
+
+    cout << endl;
+
+    g.bfsL('A');
+    g.bfsM('A');
+
+    cout << endl;
+
+    g.dfsL('A');
+    g.dfsM('A');
+
+    cout << endl;
+
+    g.connectedComponents();
+
+    return 0;
+}
